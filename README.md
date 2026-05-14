@@ -1,47 +1,52 @@
-# CP1: Web Avanzada - Gestión de Usuarios con React
-Esta es una aplicación sencilla desarrollada en React que demuestra el dominio de los fundamentos de la librería, enfocándose en la modularización, el manejo de datos asíncronos y la reactividad de la interfaz.
+# Tarea
 
-# Puntos evaluados en esta entrega
-La aplicación cumple con los tres requisitos fundamentales solicitados:
+Este proyecto es una aplicación Full-Stack desarrollada para la gestión de turnos y reservas. Cuenta con una interfaz de usuario interactiva creada en React y un servidor backend construido con Node.js y Express.
 
-Gestión del estado a nivel de componente: Se utiliza el Hook useState para controlar el flujo de datos de los usuarios y el estado de carga (loading) de la interfaz.
+## Características Principales
 
-Peticiones a una API: Implementación de fetch dentro de un Hook useEffect para obtener datos en tiempo real desde la API pública JSONPlaceholder.
+* **Frontend (React/Vite):** * Interfaz pública para visualización de horarios y creación de reservas.
+    * Panel administrativo protegido (Login) para la gestión (CRUD) de la oferta de turnos.
+    * Validaciones de solapamiento de horarios y control de capacidad máxima (cupos).
+* **Backend (Node.js/Express):**
+    * API RESTful para el CRUD de turnos.
+    * Base de datos basada en archivos (`turnos.json`) para persistencia local.
+    * Middlewares personalizados para la validación de integridad y coherencia de datos.
+    * Endpoints de monitoreo de salud del servidor (RAM, CPU, OS).
 
-Manejo de la UI mediante componentes: La interfaz está dividida en componentes reutilizables (como Usuario.jsx), separando la lógica de presentación de la lógica de negocio en App.jsx.
+## Endpoints de Salud (Health Checks)
+* `GET /health`: Retorna un JSON con el estado del servidor, uso de memoria, CPU y detalles del sistema operativo. (http://localhost:3000/health)
+* `GET /health/report`: Genera y descarga automáticamente un archivo `report.txt` con las métricas del servidor. (http://localhost:3000/health/report)
 
-# Tecnologías y Herramientas
-React 18 (Librería de UI)
+---
 
-Vite (Herramienta de construcción y servidor de desarrollo)
+## Instrucciones de Instalación y Ejecución
 
-Node.js (Entorno de ejecución)
+Para correr este proyecto en un entorno local, sigue estos pasos:
 
-JavaScript (ES6+)
+### 1. Instalación de Dependencias
+Debido a que el proyecto consta de dos partes (Frontend y Backend), es necesario instalar las dependencias en ambos directorios.
 
-# Instrucciones para ejecutar el proyecto
-Para que el profesor pueda probar la aplicación localmente, debe seguir estos pasos:
-
-Descomprimir el archivo: Extraer el contenido del archivo .rar en una carpeta local.
-
-Abrir la terminal: Situarse dentro de la carpeta raíz del proyecto (CP1_Web_Avanzada).
-
-Instalar dependencias: Ejecutar el siguiente comando para descargar las librerías necesarias (React, Vite, etc.):
-
-Bash
+Abre una terminal en la carpeta raíz del proyecto y ejecuta:
+\`\`\`bash
 npm install
-Iniciar el servidor de desarrollo: Una vez finalizada la instalación, ejecutar:
+\`\`\`
 
-Bash
+Luego, navega a la carpeta del backend y repite el proceso:
+\`\`\`bash
+cd backend
+npm install
+\`\`\`
+
+### 2. Levantar el Servidor Backend
+En la misma terminal, dentro de la carpeta `backend`, ejecuta el siguiente comando para iniciar el servidor (se ejecutará en el puerto 3000):
+\`\`\`bash
+npx nodemon server.js
+\`\`\`
+
+### 3. Levantar la Aplicación Frontend
+Abre una **nueva terminal** en la raíz del proyecto (fuera de la carpeta backend) y ejecuta:
+\`\`\`bash
 npm run dev
-Ver el proyecto: Abrir el navegador en la dirección que indique la terminal (por defecto es http://localhost:5173).
+\`\`\`
 
-# Estructura del Proyecto
-src/App.jsx: Componente principal que contiene la lógica de la API y el manejo de estados.
-
-src/Usuario.jsx: Componente funcional encargado de renderizar la tarjeta de cada usuario.
-
-src/main.jsx: Punto de entrada de la aplicación.
-
-Notas adicionales
-La aplicación requiere conexión a internet para realizar la petición exitosa a la API externa y mostrar los datos de los usuarios.
+La terminal te indicará la ruta local (generalmente `http://localhost:5173`) donde podrás visualizar la aplicación en tu navegador.
